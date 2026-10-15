@@ -17,6 +17,8 @@ Describe a task, organise it on your board, and work with an agent in a conversa
 
 Each task has one implementation owner. Agents work in isolated cloud sandboxes and cannot push or merge your code. Publication and merging require separate human approval; a finished agent reply does not make a task Completed.
 
+Moving a task between Todo and Ongoing records progress without starting an agent. Start implementation explicitly from the task or a task-linked conversation.
+
 ## Project skills
 
 Type `/` in the project chat box or a thread to choose a skill, or write `/better-ui review this screen` directly. Six built-in skills cover UI polish, accessibility, debugging, code review, testing and planning.

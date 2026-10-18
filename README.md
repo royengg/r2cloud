@@ -31,6 +31,8 @@ Open **Skills** under a project in the sidebar to manage reusable instructions:
 
 A `SKILL.md` contains a command name and description in YAML frontmatter, followed by Markdown instructions:
 
+Command names start with a lowercase letter and contain only lowercase letters, numbers and hyphens, up to 64 characters.
+
 ```markdown
 ---
 name: brand-voice

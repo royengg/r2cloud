@@ -6,7 +6,6 @@ html {
   color: var(--color-text);
   background: var(--color-canvas);
   font-size: 16px;
-  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 body {

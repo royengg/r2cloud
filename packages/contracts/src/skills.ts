@@ -14,6 +14,14 @@ export const skillDefinition = z
   })
   .strict();
 
+export function formatSkillFile({
+  name,
+  description,
+  instructions,
+}: z.output<typeof skillDefinition>) {
+  return `---\nname: ${JSON.stringify(name)}\ndescription: ${JSON.stringify(description)}\n---\n\n${instructions}\n`;
+}
+
 export const skillCommand = z.discriminatedUnion('action', [
   skillDefinition.extend({
     action: z.literal('save'),

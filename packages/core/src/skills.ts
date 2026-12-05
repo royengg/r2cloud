@@ -4,6 +4,7 @@ import { prisma, type DB } from '@r2cloud/database';
 import { hash, id } from '@r2cloud/contracts/hash';
 import { requireThat, type Actor } from '@r2cloud/contracts/domain';
 import {
+  formatSkillFile,
   skillMentions,
   skillDefinition,
   skillCommand,
@@ -70,7 +71,7 @@ export async function availableSkills(db: DB, projectId: string): Promise<Pinned
     )
       continue;
     const { description, instructions } = definition(row.id, row.instructions);
-    const content = `---\nname: ${row.id}\ndescription: ${JSON.stringify(description)}\n---\n\n${instructions}\n`;
+    const content = formatSkillFile({ name: row.id, description, instructions });
     skills.set(row.id, {
       name: row.id,
       description,
@@ -146,7 +147,7 @@ export async function changeSkill(actor: Actor, projectId: string, key: string, 
       );
     await db.skills.deleteMany({ where: { project_id: projectId, id: input.name } });
     if (input.action === 'save') {
-      const content = `---\nname: ${input.name}\ndescription: ${JSON.stringify(input.description)}\n---\n\n${input.instructions}\n`;
+      const content = formatSkillFile(input);
       await db.skills.create({
         data: {
           id: input.name,

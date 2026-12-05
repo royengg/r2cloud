@@ -14,5 +14,5 @@
     "noEmit": true,
     "types": ["node", "vite/client", "bun"]
   },
-  "include": ["apps", "packages", "vite.config.ts", "prisma.config.ts"]
+  "include": ["apps", "packages", "tooling/check*.ts", "vite.config.ts", "prisma.config.ts"]
 }

@@ -13,13 +13,14 @@
     "web": "bun --bun vite --host 127.0.0.1",
     "build": "bun run typecheck && bun --bun vite build",
     "typecheck": "bun --bun tsc --noEmit",
+    "lint": "bun --no-env-file tooling/check.ts",
     "db:generate": "bun --bun prisma generate",
     "db:migrate": "bun --bun prisma migrate deploy",
     "db:setup": "bun run db:generate && bun run db:migrate",
     "test": "bun test --timeout 30000 tests",
     "format": "bun --bun prettier --write --ignore-path .prettierignore .",
     "format:check": "bun --bun prettier --check --ignore-path .prettierignore .",
-    "design:lint": "bun node_modules/@google/design.md/dist/index.js lint DESIGN.md"
+    "design:lint": "bun run lint"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
